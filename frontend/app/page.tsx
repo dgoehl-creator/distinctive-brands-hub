@@ -1,13 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import DashboardNav from '@/components/DashboardNav'
 import MissionControl from '@/components/MissionControl'
 import Analytics from '@/components/Analytics'
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('mission-control')
-  const [isLoading, setIsLoading] = useState(false)
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800">
