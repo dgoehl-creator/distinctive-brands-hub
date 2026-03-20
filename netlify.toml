@@ -1,0 +1,20 @@
+[build]
+  command = "npm install && npm run build --workspace=frontend"
+  publish = "frontend/.next"
+  functions = "backend"
+
+[build.environment]
+  NODE_VERSION = "18"
+  NODE_ENV = "production"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
+
+# API proxy to backend
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
