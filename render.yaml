@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: distinctive-brands-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build --workspace=backend
+    startCommand: npm start --workspace=backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DATABASE_URL
+        fromDatabase:
+          name: distinctive-brands-db
+          property: connectionString
+      - key: FRONTEND_URL
+        value: https://hq.distinctivebrands.com
+
+  - type: web
+    name: distinctive-brands-frontend
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build --workspace=frontend
+    startCommand: npm start --workspace=frontend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_API_URL
+        value: https://distinctive-brands-api.onrender.com
+    routes:
+      - path: /
+        destination: /
+      - path: /api/*
+        destination: https://distinctive-brands-api.onrender.com/api/*
+
+databases:
+  - name: distinctive-brands-db
+    plan: free
+    ipAllowList: []
